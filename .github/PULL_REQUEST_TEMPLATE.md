@@ -1,3 +1,9 @@
+<!--
+Título del PR: usar Conventional Commits, por ejemplo
+  feat(materias): agregar listado por cuatrimestre
+Ver CONTRIBUTING.md#pull-requests
+-->
+
 ## Descripción
 
 <!-- ¿Qué cambia este PR y por qué? -->
