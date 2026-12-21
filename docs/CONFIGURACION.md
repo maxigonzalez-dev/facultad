@@ -2,7 +2,7 @@
 
 Estos ajustes se hacen desde la web de GitHub (no se pueden versionar en archivos).
 
-> ⚠️ En una cuenta **gratuita**, la protección de ramas y GitHub Pages solo funcionan si el repo es **público**.
+> **Importante:** En una cuenta **gratuita**, la protección de ramas y GitHub Pages solo funcionan si el repo es **público**.
 > Si el repo es privado necesitás GitHub Pro.
 
 ## 1. General (Settings → General)
@@ -29,6 +29,7 @@ Estos ajustes se hacen desde la web de GitHub (no se pueden versionar en archivo
     - Required approvals: **0** (sos el único colaborador; GitHub no deja aprobar tus propios PRs)
     - ✅ Require conversation resolution before merging
     - Allowed merge methods: **Squash**
+  - ✅ Require status checks to pass → agregar `Validar Conventional Commits`
   - ✅ Block force pushes
 - **Bypass list:** vacío (o agregarte como *Repository admin* si querés poder hacer push directo en una emergencia).
 
@@ -52,5 +53,6 @@ Estos ajustes se hacen desde la web de GitHub (no se pueden versionar en archivo
 | `.github/PULL_REQUEST_TEMPLATE.md` | Template de PRs |
 | `.github/ISSUE_TEMPLATE/` | Templates de bug, feature y tarea (sin issues en blanco) |
 | `.github/dependabot.yml` | Actualiza GitHub Actions semanalmente |
+| `.github/workflows/pr-title.yml` | Valida que el título de cada PR siga Conventional Commits |
 | `.editorconfig`, `.gitattributes` | Formato consistente (UTF-8, LF, 2 espacios) |
 | Labels | `bug`, `enhancement`, `task`, `dependencies`, `mvp`, `fase-2`, `fase-3`, `prioridad: alta/media/baja` |
