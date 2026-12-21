@@ -1,0 +1,17 @@
+name: 🧩 Tarea
+description: Tarea técnica, de configuración o documentación
+title: "[Tarea]: "
+labels: ["task"]
+body:
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Pasos
+      placeholder: |
+        - [ ] ...
