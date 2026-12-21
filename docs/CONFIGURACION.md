@@ -17,9 +17,9 @@ Estos ajustes se hacen desde la web de GitHub (no se pueden versionar en archivo
   - ✅ Automatically delete head branches
 - **About** (engranaje en la portada del repo): agregar la URL de Pages y los topics `github-pages`, `facultad`, `universidad`.
 
-## 2. Protección de `main` (Settings → Rules → Rulesets → New branch ruleset)
+## 2. Protección de `master` (Settings → Rules → Rulesets → New branch ruleset)
 
-- **Name:** `main`
+- **Name:** `master`
 - **Enforcement status:** Active
 - **Target branches:** Add target → *Include default branch*
 - **Rules:**
@@ -36,7 +36,7 @@ Estos ajustes se hacen desde la web de GitHub (no se pueden versionar en archivo
 ## 3. GitHub Pages (Settings → Pages)
 
 - **Source:** Deploy from a branch
-- **Branch:** `main` / `/ (root)`
+- **Branch:** `master` / `/ (root)`
 - La web queda en `https://maxigonzalez-dev.github.io/facultad/`.
 
 ## 4. Seguridad (Settings → Code security)
