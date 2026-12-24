@@ -23,6 +23,16 @@ body:
       placeholder: |
         - [ ] ...
         - [ ] ...
+  - type: textarea
+    id: fuera-de-alcance
+    attributes:
+      label: Fuera de alcance
+      description: Qué NO incluye esta issue (se completa en Análisis).
+  - type: textarea
+    id: diseno
+    attributes:
+      label: Diseño
+      description: Boceto, wireframe o enfoque técnico (se completa en Diseño). Si no necesita diseño, agregar el label sin-diseño.
   - type: dropdown
     id: fase
     attributes:
@@ -32,6 +42,15 @@ body:
         - Fase 2
         - Fase 3
         - Sin definir
+  - type: dropdown
+    id: tamano
+    attributes:
+      label: Tamaño
+      options:
+        - S (menos de 1 h)
+        - M (hasta 1 día)
+        - L (más de 1 día, hay que dividir)
+        - Sin estimar
   - type: dropdown
     id: prioridad
     attributes:

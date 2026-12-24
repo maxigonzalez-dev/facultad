@@ -1,22 +1,34 @@
 # Cómo trabajar en este repo
 
-## Flujo de trabajo
+## Antes de empezar
 
-1. Crear (o elegir) un **issue** con el template que corresponda.
-2. Crear una rama desde `master` con el formato `tipo/descripcion-corta` (ver [Ramas](#ramas)).
-3. Hacer commits siguiendo [Conventional Commits](#commits-conventional-commits).
-4. Abrir un **Pull Request** hacia `master` con un [título representativo](#pull-requests), completar el template y enlazar el issue (`Closes #N`).
-5. Hacer merge con **squash** una vez revisado. La rama se borra automáticamente.
+Leé estos documentos. Son de cumplimiento obligatorio para cualquier persona que trabaje en el repo:
+
+- [Flujo de trabajo kanban](docs/FLUJO-DE-TRABAJO.md): columnas del tablero, políticas de entrada y salida, límites WIP, bloqueos y rituales.
+- [Ramas y releases](docs/RAMAS-Y-RELEASES.md): `master` (producción), `develop` (desarrollo), ramas de trabajo, releases y hotfix.
+
+## Flujo de trabajo resumido
+
+1. Toda tarea empieza como una **issue** creada con un template. Entra al tablero en **Backlog**.
+2. Se analiza (**Análisis**) y se diseña (**Diseño**) dentro de la misma issue.
+3. Para desarrollar, se crea una rama **desde `develop`** con el formato `tipo/N-descripcion` (ver [Ramas](#ramas)).
+4. Se hacen commits con [Conventional Commits](#commits-conventional-commits).
+5. Se abre un **Pull Request hacia `develop`** con un [título representativo](#pull-requests), el template completo y `Closes #N`.
+6. Después del **Testing**, se hace **squash merge** a `develop`.
+7. El cambio llega a producción con el **release** `develop` → `master`, y la issue se cierra sola.
 
 ## Ramas
 
-Formato: `tipo/descripcion-corta`, en minúsculas y con guiones. El `tipo` es el mismo que en los commits.
+Formato: `tipo/N-descripcion-corta`, en minúsculas y con guiones, donde `N` es el número de issue. El `tipo` es el mismo que en los commits.
 
 | Correcto | Incorrecto |
 |---|---|
-| `feat/listado-materias` | `nueva-rama` |
-| `fix/calculo-promedio` | `Fix_Promedio` |
-| `docs/guia-configuracion` | `maxi/cambios` |
+| `feat/12-listado-materias` | `nueva-rama` |
+| `fix/15-calculo-promedio` | `Fix_Promedio` |
+| `docs/18-guia-configuracion` | `maxi/cambios` |
+| `hotfix/21-pagina-en-blanco` (desde `master`) | `feat/listado` (sin número de issue) |
+
+Ver el detalle de cada rama y los métodos de merge en [RAMAS-Y-RELEASES.md](docs/RAMAS-Y-RELEASES.md).
 
 ## Commits (Conventional Commits)
 
@@ -74,9 +86,9 @@ Se sigue la especificación [Conventional Commits 1.0.0](https://www.conventiona
 
 ### Título
 
-El título del PR sigue **el mismo formato que un commit** (Conventional Commits), porque con squash merge **el título del PR se convierte en el commit final de `master`**.
+El título del PR sigue **el mismo formato que un commit** (Conventional Commits), porque con squash merge **el título del PR se convierte en el commit que queda en `develop`**.
 
-- Tiene que ser **representativo**: alguien que lee solo el historial de `master` entiende qué cambió.
+- Tiene que ser **representativo**: alguien que lee solo el historial entiende qué cambió.
 - Describe el **resultado** del cambio, no el proceso (`feat(notas): calcular promedio con aplazos`, no `trabajando en notas`).
 - Si el PR hace varias cosas que no se pueden describir en un título, probablemente deban ser varios PRs.
 - Un check automático valida el formato del título en cada PR.
@@ -93,12 +105,19 @@ El título del PR sigue **el mismo formato que un commit** (Conventional Commits
 - Agregar capturas si cambia algo visual.
 - PRs chicos y enfocados: más fáciles de revisar y de revertir.
 
+### Base del PR
+
+- Ramas de trabajo: base **`develop`**. GitHub propone `master` por defecto, hay que cambiarlo al abrir el PR.
+- Releases (`develop` → `master`) y hotfix (`hotfix/*` → `master`): ver [RAMAS-Y-RELEASES.md](docs/RAMAS-Y-RELEASES.md).
+
 ### Merge
 
-- Solo **squash merge**. El mensaje final es el título y la descripción del PR.
-- Antes de mergear: check del título en verde y conversaciones resueltas.
+- Ramas de trabajo y hotfix: **squash merge**. El mensaje final es el título y la descripción del PR.
+- Releases y back-merges: **merge commit**.
+- Antes de mergear: check del título en verde, testing completo y conversaciones resueltas.
 
-## Reglas de la rama `master`
+## Reglas de las ramas `master` y `develop`
 
 - No se hace push directo: todo entra por PR.
-- La rama `master` es la que publica GitHub Pages, así que siempre tiene que estar funcionando.
+- `master` es producción: GitHub Pages la publica, así que siempre tiene que estar funcionando.
+- `develop` es desarrollo: tiene que estar siempre en condiciones de publicarse.

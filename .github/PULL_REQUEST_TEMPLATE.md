@@ -1,7 +1,8 @@
 <!--
 Título del PR: usar Conventional Commits, por ejemplo
   feat(materias): agregar listado por cuatrimestre
-Ver CONTRIBUTING.md#pull-requests
+Rama base: develop para features, fixes y docs. master solo para releases y hotfix.
+Ver CONTRIBUTING.md y docs/RAMAS-Y-RELEASES.md
 -->
 
 ## Descripción
@@ -11,6 +12,13 @@ Ver CONTRIBUTING.md#pull-requests
 ## Issue relacionado
 
 Closes #
+
+## Tipo de PR
+
+- [ ] Trabajo de una issue (base `develop`)
+- [ ] Release `develop` → `master`
+- [ ] Hotfix (base `master`)
+- [ ] Back-merge `master` → `develop`
 
 ## Tipo de cambio
 
@@ -26,8 +34,15 @@ Closes #
 
 ## Capturas (si aplica)
 
-## Checklist
+## Checklist de desarrollo
 
-- [ ] Probé los cambios localmente / en GitHub Pages
-- [ ] Se ve bien en celular
+- [ ] La rama sale de `develop` (o de `master` si es hotfix) y se llama `tipo/N-descripcion`
+- [ ] Los commits siguen Conventional Commits
+- [ ] Probé los cambios localmente
 - [ ] Actualicé la documentación si hacía falta
+
+## Checklist de testing
+
+- [ ] Todos los criterios de aceptación de la issue verificados y marcados
+- [ ] Se ve bien en celular
+- [ ] Probado en al menos dos navegadores
