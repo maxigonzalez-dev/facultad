@@ -24,7 +24,7 @@ la carrera: materias, cursadas, notas, exámenes, horarios y apuntes.
 | Frontend | HTML + CSS + JavaScript sin framework | Vite + React/Vue |
 | Estilos | CSS propio o Pico.css | Tailwind |
 | Datos | JSON + localStorage | Supabase / Firebase |
-| Deploy | Pages desde la rama `main` | GitHub Actions que compila y publica |
+| Deploy | Pages desde la rama `master` | GitHub Actions que compila y publica |
 
 ## 4. Features (backlog inicial)
 

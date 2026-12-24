@@ -3,9 +3,9 @@
 ## Flujo de trabajo
 
 1. Crear (o elegir) un **issue** con el template que corresponda.
-2. Crear una rama desde `main` con el formato `tipo/descripcion-corta` (ver [Ramas](#ramas)).
+2. Crear una rama desde `master` con el formato `tipo/descripcion-corta` (ver [Ramas](#ramas)).
 3. Hacer commits siguiendo [Conventional Commits](#commits-conventional-commits).
-4. Abrir un **Pull Request** hacia `main` con un [título representativo](#pull-requests), completar el template y enlazar el issue (`Closes #N`).
+4. Abrir un **Pull Request** hacia `master` con un [título representativo](#pull-requests), completar el template y enlazar el issue (`Closes #N`).
 5. Hacer merge con **squash** una vez revisado. La rama se borra automáticamente.
 
 ## Ramas
@@ -74,9 +74,9 @@ Se sigue la especificación [Conventional Commits 1.0.0](https://www.conventiona
 
 ### Título
 
-El título del PR sigue **el mismo formato que un commit** (Conventional Commits), porque con squash merge **el título del PR se convierte en el commit final de `main`**.
+El título del PR sigue **el mismo formato que un commit** (Conventional Commits), porque con squash merge **el título del PR se convierte en el commit final de `master`**.
 
-- Tiene que ser **representativo**: alguien que lee solo el historial de `main` entiende qué cambió.
+- Tiene que ser **representativo**: alguien que lee solo el historial de `master` entiende qué cambió.
 - Describe el **resultado** del cambio, no el proceso (`feat(notas): calcular promedio con aplazos`, no `trabajando en notas`).
 - Si el PR hace varias cosas que no se pueden describir en un título, probablemente deban ser varios PRs.
 - Un check automático valida el formato del título en cada PR.
@@ -98,7 +98,7 @@ El título del PR sigue **el mismo formato que un commit** (Conventional Commits
 - Solo **squash merge**. El mensaje final es el título y la descripción del PR.
 - Antes de mergear: check del título en verde y conversaciones resueltas.
 
-## Reglas de la rama `main`
+## Reglas de la rama `master`
 
 - No se hace push directo: todo entra por PR.
-- La rama `main` es la que publica GitHub Pages, así que siempre tiene que estar funcionando.
+- La rama `master` es la que publica GitHub Pages, así que siempre tiene que estar funcionando.
