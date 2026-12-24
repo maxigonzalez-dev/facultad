@@ -6,16 +6,16 @@ Leé estos documentos. Son de cumplimiento obligatorio para cualquier persona qu
 
 - [Flujo de trabajo kanban](docs/FLUJO-DE-TRABAJO.md): columnas del tablero, políticas de entrada y salida, límites WIP, bloqueos y rituales.
 - [Ramas y releases](docs/RAMAS-Y-RELEASES.md): `master` (producción), `develop` (desarrollo), ramas de trabajo, releases y hotfix.
+- [Desarrollo guiado por especificaciones (SDD)](docs/SDD.md): contrato de cada etapa, artefactos y plantillas en `specs/`.
 
 ## Flujo de trabajo resumido
 
 1. Toda tarea empieza como una **issue** creada con un template. Entra al tablero en **Backlog**.
-2. Se analiza (**Análisis**) y se diseña (**Diseño**) dentro de la misma issue.
-3. Para desarrollar, se crea una rama **desde `develop`** con el formato `tipo/N-descripcion` (ver [Ramas](#ramas)).
-4. Se hacen commits con [Conventional Commits](#commits-conventional-commits).
-5. Se abre un **Pull Request hacia `develop`** con un [título representativo](#pull-requests), el template completo y `Closes #N`.
-6. Después del **Testing**, se hace **squash merge** a `develop`.
-7. El cambio llega a producción con el **release** `develop` → `master`, y la issue se cierra sola.
+2. En **Análisis** se crea una rama **desde `develop`** con el formato `tipo/N-descripcion` (ver [Ramas](#ramas)), se escribe `specs/NNN-descripcion/spec.md` y se abre un PR en borrador hacia `develop` con `Closes #N`.
+3. En **Diseño** se agrega `diseno.md`, y en **Desarrollo** `tareas.md` y el código, con commits [Conventional Commits](#commits-conventional-commits).
+4. El PR pasa a *Ready for review* con un [título representativo](#pull-requests) y el template completo.
+5. En **Testing** se agrega `testing.md`. Con el veredicto aprobado se hace **squash merge** a `develop`.
+6. El cambio llega a producción con el **release** `develop` → `master` (`releases/vX.Y.Z.md`), y la issue se cierra sola.
 
 ## Ramas
 
@@ -62,7 +62,7 @@ Se sigue la especificación [Conventional Commits 1.0.0](https://www.conventiona
 
 ### Alcances sugeridos
 
-`materias`, `correlativas`, `notas`, `horarios`, `examenes`, `ui`, `datos`, `repo`.
+`materias`, `correlativas`, `notas`, `horarios`, `examenes`, `ui`, `datos`, `repo`, `spec`, `sdd`, `release`.
 
 ### Reglas
 

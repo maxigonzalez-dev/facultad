@@ -12,6 +12,7 @@ Se publica como web estática con **GitHub Pages**.
 - **Cómo contribuir:** [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Flujo de trabajo kanban:** [docs/FLUJO-DE-TRABAJO.md](docs/FLUJO-DE-TRABAJO.md)
 - **Ramas y releases:** [docs/RAMAS-Y-RELEASES.md](docs/RAMAS-Y-RELEASES.md)
+- **Desarrollo guiado por especificaciones (SDD):** [docs/SDD.md](docs/SDD.md)
 - **Configuración del repo:** [docs/CONFIGURACION.md](docs/CONFIGURACION.md)
 
 ## Features planificadas
@@ -43,7 +44,9 @@ python3 -m http.server 8000
 ```
 .
 ├── .github/          # Templates, CODEOWNERS, dependabot y workflows
-├── docs/             # Plan y documentación
+├── docs/             # Plan y documentación del proceso
+├── releases/         # Notas de cada release
+├── specs/            # Specs SDD y plantillas
 ├── index.html        # Página principal (GitHub Pages)
 └── README.md
 ```

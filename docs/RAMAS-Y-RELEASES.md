@@ -34,18 +34,24 @@ fix/15-...             ●
 
 ## 2. Trabajo diario (feature o fix)
 
+La rama se crea al **empezar el Análisis**, porque la spec vive en el repo junto al código
+(ver [SDD.md](SDD.md)).
+
 ```bash
 git checkout develop
 git pull
 git checkout -b feat/12-listado-materias
+mkdir specs/012-listado-materias
+cp specs/_plantillas/spec.md specs/012-listado-materias/
 
-# ... commits con Conventional Commits ...
+# ... spec, diseño, tareas y código, con commits Conventional Commits ...
 git push -u origin feat/12-listado-materias
 ```
 
-1. Abrir un **PR en borrador** con base **`develop`** (no `master`) y `Closes #12` en la descripción.
-2. Al terminar, marcarlo *Ready for review*. La tarjeta pasa a **Listo para testing**.
-3. Después del testing, **Squash and merge**. La tarjeta pasa a **Listo para deploy**.
+1. Con la spec en borrador, abrir un **PR en borrador** con base **`develop`** (no `master`) y `Closes #12` en la descripción.
+2. La rama va sumando `spec.md`, `diseno.md`, `tareas.md` y el código mientras la tarjeta avanza.
+3. Al terminar el desarrollo, marcar el PR *Ready for review*. La tarjeta pasa a **Listo para testing**.
+4. Con `testing.md` aprobado, **Squash and merge**. La tarjeta pasa a **Listo para deploy**.
 
 > La issue **no** se cierra al mergear a `develop`: GitHub solo cierra issues con `Closes #N` cuando el
 > cambio llega a la rama por defecto (`master`). Se cierra sola en el release, que es cuando el cambio
@@ -57,14 +63,15 @@ Se hace cuando la columna **Listo para deploy** tiene cambios que vale la pena p
 cada dos semanas si hay algo pendiente.
 
 1. Verificar que `develop` funciona localmente (`python3 -m http.server 8000`).
-2. Abrir un PR **`develop` → `master`**:
+2. Crear `releases/vX.Y.Z.md` desde `specs/_plantillas/release.md` en una rama `chore/release-vX.Y.Z` y mergearlo a `develop`.
+3. Abrir un PR **`develop` → `master`**:
    - **Título:** `chore(release): vX.Y.Z`
    - **Descripción:** lista de los PRs e issues incluidos (`Closes #12`, `Closes #15`, ...) para que se cierren al mergear.
-3. Mover a **Deploy** todas las tarjetas incluidas.
-4. Mergear con **Create a merge commit** (no squash, para que `master` y `develop` compartan historia).
-5. Esperar que termine el workflow *pages build and deployment* y verificar la web en producción.
-6. Crear el **tag y el GitHub Release** `vX.Y.Z` sobre `master` (Releases → Draft a new release → *Generate release notes*).
-7. Las issues se cierran solas y el tablero las mueve a **Hecho**.
+4. Mover a **Deploy** todas las tarjetas incluidas.
+5. Mergear con **Create a merge commit** (no squash, para que `master` y `develop` compartan historia).
+6. Esperar que termine el workflow *pages build and deployment*, verificar la web en producción y completar la sección de verificación de `releases/vX.Y.Z.md`.
+7. Crear el **tag y el GitHub Release** `vX.Y.Z` sobre `master`, usando el contenido de `releases/vX.Y.Z.md` como notas.
+8. Las issues se cierran solas y el tablero las mueve a **Hecho**.
 
 ### Versionado
 

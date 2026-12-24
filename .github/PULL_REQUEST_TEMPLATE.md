@@ -13,6 +13,10 @@ Ver CONTRIBUTING.md y docs/RAMAS-Y-RELEASES.md
 
 Closes #
 
+## Spec
+
+<!-- Carpeta de la spec, por ejemplo specs/012-listado-materias/. "No aplica" para tareas técnicas. -->
+
 ## Tipo de PR
 
 - [ ] Trabajo de una issue (base `develop`)
@@ -33,6 +37,13 @@ Closes #
 1.
 
 ## Capturas (si aplica)
+
+## Artefactos SDD
+
+- [ ] `spec.md` aprobada
+- [ ] `diseno.md` aprobado (o label `sin-diseño`)
+- [ ] `tareas.md` completo
+- [ ] `testing.md` con veredicto Aprobado
 
 ## Checklist de desarrollo
 
