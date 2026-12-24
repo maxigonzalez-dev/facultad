@@ -28,18 +28,16 @@ la carrera: materias, cursadas, notas, exámenes, horarios y apuntes.
 
 ## 4. Features (backlog inicial)
 
-### MVP (fase 1)
+Cada feature se carga como issue en el Backlog del tablero y se prioriza ahí
+(ver [FLUJO-DE-TRABAJO.md](FLUJO-DE-TRABAJO.md)). La planificación de releases se va a definir más adelante.
+
 - [ ] **Plan de estudios**: listado de materias por año/cuatrimestre con estado (pendiente, cursando, regular, aprobada).
 - [ ] **Correlativas**: ver qué materias puedo cursar/rendir según las aprobadas.
 - [ ] **Notas y promedio**: cargar notas finales, calcular promedio general y con/sin aplazos.
 - [ ] **Progreso de la carrera**: porcentaje de materias aprobadas.
-
-### Fase 2
 - [ ] **Horario semanal** de la cursada actual.
 - [ ] **Calendario de exámenes**: parciales, finales, entregas, con fechas próximas destacadas.
 - [ ] **Exportar/importar** datos (JSON) como respaldo.
-
-### Fase 3
 - [ ] **Apuntes y recursos** por materia (links a Drive, PDFs, videos).
 - [ ] **Seguimiento de TPs** y entregas.
 - [ ] **Modo oscuro** y diseño mobile-first / instalable (PWA).
@@ -52,16 +50,7 @@ la carrera: materias, cursadas, notas, exámenes, horarios y apuntes.
 - Datos respaldables (export JSON) y versionados en el repo.
 - Código simple de mantener por una sola persona.
 
-## 6. Hoja de ruta
-
-| Fase | Entregable |
-|---|---|
-| 0 | Repo creado, Pages activado, plan acordado |
-| 1 | MVP: plan de estudios, correlativas, notas, progreso |
-| 2 | Horarios, calendario de exámenes, exportar/importar |
-| 3 | Apuntes, TPs, PWA, sincronización |
-
-## 7. Preguntas abiertas
+## 6. Preguntas abiertas
 
 1. ¿Qué carrera y facultad? ¿Tenés el plan de estudios (materias y correlativas) en algún link o PDF?
 2. ¿La web es solo para vos, o la querés compartir (por ejemplo con compañeros)?

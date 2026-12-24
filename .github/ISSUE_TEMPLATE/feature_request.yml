@@ -34,15 +34,6 @@ body:
       label: Diseño
       description: Boceto, wireframe o enfoque técnico (se completa en Diseño). Si no necesita diseño, agregar el label sin-diseño.
   - type: dropdown
-    id: fase
-    attributes:
-      label: Fase del plan
-      options:
-        - MVP (fase 1)
-        - Fase 2
-        - Fase 3
-        - Sin definir
-  - type: dropdown
     id: tamano
     attributes:
       label: Tamaño

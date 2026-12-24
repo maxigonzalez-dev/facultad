@@ -112,16 +112,15 @@ GitHub muestra la columna en rojo cuando se pasa el límite (no lo bloquea: la r
 | Tamaño | Single select | S (menos de 1 h), M (hasta 1 día), L (más de 1 día, hay que dividir) |
 | Tipo | Single select | Feature, Bug, Tarea, Docs |
 
-Campos que ya vienen y se usan: **Assignees**, **Labels**, **Milestone** (fase), **Linked pull requests**.
+Campos que ya vienen y se usan: **Assignees**, **Labels**, **Linked pull requests**.
 Si la plantilla creó **Iteration** o **Estimate**, borrarlos (son de Scrum).
 
 ### 5.5 Vistas
 
 | Vista | Layout | Configuración |
 |---|---|---|
-| **Kanban** | Board | Column by: Status. Mostrar campos Prioridad, Tamaño, Assignees, Labels, Milestone. Filtro: `-is:archived` |
-| **Backlog** | Table | Filtro: `status:Backlog`. Group by: Milestone. Sort by: Prioridad |
-| **Por fase** | Table | Group by: Milestone. Sort by: Status. Para ver avance por fase |
+| **Kanban** | Board | Column by: Status. Mostrar campos Prioridad, Tamaño, Tipo, Assignees y Labels. Filtro: `-is:archived` |
+| **Backlog** | Table | Filtro: `status:Backlog`. Group by: Prioridad. Sort by: Tamaño |
 | **Mis tareas** | Board | Filtro: `assignee:@me -status:Hecho` |
 | **Bloqueadas** | Table | Filtro: `label:bloqueado` |
 
@@ -160,5 +159,4 @@ Project → **Insights** → New chart:
 | `.github/dependabot.yml` | Actualiza GitHub Actions semanalmente con PRs hacia `develop` |
 | `.github/workflows/pr-title.yml` | Valida que el título de cada PR siga Conventional Commits |
 | `.editorconfig`, `.gitattributes` | Formato consistente (UTF-8, LF, 2 espacios) |
-| Labels | `bug`, `enhancement`, `task`, `documentation`, `dependencies`, `mvp`, `fase-2`, `fase-3`, `prioridad: alta/media/baja`, `bloqueado`, `hotfix`, `release`, `sin-diseño` |
-| Milestones | Fase 0, Fase 1 - MVP, Fase 2, Fase 3 |
+| Labels | `bug`, `enhancement`, `task`, `documentation`, `dependencies`, `prioridad: alta/media/baja`, `bloqueado`, `hotfix`, `release`, `sin-diseño` |

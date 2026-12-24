@@ -50,7 +50,7 @@ Cada columna tiene una **definición de entrada** (qué tiene que cumplir la tar
 
 Ideas, pedidos y bugs reportados, todavía sin analizar.
 
-- **Entrada:** issue creada con alguno de los templates (feature, bug, tarea) y asignada a un milestone de fase, o sin milestone si todavía no se sabe.
+- **Entrada:** issue creada con alguno de los templates (feature, bug, tarea).
 - **Salida:** priorizada en la revisión semanal (campo *Prioridad*) y elegida para analizar.
 
 ### Análisis
@@ -174,10 +174,10 @@ Un bug que rompe la web en producción:
 
 | Cuándo | Qué | Resultado |
 |---|---|---|
-| Semanal | **Revisión del backlog** | Issues nuevas priorizadas, milestone asignado, las más importantes pasan a Análisis |
+| Semanal | **Revisión del backlog** | Issues nuevas priorizadas, las más importantes pasan a Análisis |
 | Semanal | **Revisión del tablero** (de derecha a izquierda) | Bloqueos atendidos, tarjetas estancadas identificadas, columnas llenas destrabadas |
 | Cada 1 o 2 semanas, o cuando *Listo para deploy* tiene valor para publicar | **Release** | PR `develop` → `master` mergeado y web verificada |
-| Al cerrar un milestone | **Retrospectiva** | Qué funcionó, qué no, y ajustes a este documento |
+| Mensual | **Retrospectiva** | Qué funcionó, qué no, y ajustes a este documento |
 
 ## 9. Métricas
 

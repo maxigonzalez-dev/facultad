@@ -72,8 +72,8 @@ Se usa [Semantic Versioning](https://semver.org/lang/es/): `MAYOR.MENOR.PARCHE`.
 
 | Cambio | Ejemplo | Versión |
 |---|---|---|
-| Antes de terminar el MVP | cualquier release | `0.x.y` |
-| MVP completo | primera versión usable | `1.0.0` |
+| Antes de la primera versión estable | cualquier release | `0.x.y` |
+| Primera versión estable | la web ya se puede usar en el día a día | `1.0.0` |
 | Nueva funcionalidad (`feat`) | horario semanal | sube MENOR: `1.1.0` |
 | Solo correcciones (`fix`) | redondeo de promedio | sube PARCHE: `1.1.1` |
 | Cambio incompatible (`feat!`) | nuevo formato de datos | sube MAYOR: `2.0.0` |

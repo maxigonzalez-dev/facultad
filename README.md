@@ -3,7 +3,7 @@
 Mi sistema personal para organizar la carrera: materias, correlativas, notas, exámenes y horarios.
 Se publica como web estática con **GitHub Pages**.
 
-> **Estado:** fase 0, configuración y planificación.
+> **Estado:** configuración y planificación.
 
 ## Links
 
@@ -16,11 +16,14 @@ Se publica como web estática con **GitHub Pages**.
 
 ## Features planificadas
 
-| Fase | Features |
-|---|---|
-| MVP | Plan de estudios, correlativas, notas y promedio, progreso de la carrera |
-| 2 | Horario semanal, calendario de exámenes, exportar/importar datos |
-| 3 | Apuntes por materia, seguimiento de TPs, PWA, sincronización |
+- Plan de estudios y correlativas
+- Notas, promedio y progreso de la carrera
+- Horario semanal y calendario de exámenes
+- Exportar e importar datos
+- Apuntes por materia y seguimiento de TPs
+- PWA y sincronización entre dispositivos
+
+El detalle está en el [plan](docs/PLAN.md).
 
 ## Stack
 
