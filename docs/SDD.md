@@ -9,7 +9,7 @@ En SDD (*Spec Driven Development*) la **especificación es la fuente de verdad**
 hay que construir y cómo se va a verificar, y recién después se escribe el código. El código, las
 pruebas y la documentación se derivan de la spec y se pueden rastrear hasta ella.
 
-En este proyecto cada etapa del [flujo kanban](FLUJO-DE-TRABAJO.md) tiene un **contrato**: qué recibe,
+En este proyecto cada etapa del [flujo kanban](WORKFLOW.md) tiene un **contrato**: qué recibe,
 qué artefacto entrega, con qué formato y cómo se valida antes de pasar a la etapa siguiente.
 
 ## 2. Principios
@@ -30,31 +30,31 @@ qué artefacto entrega, con qué formato y cómo se valida antes de pasar a la e
 ```
 specs/
 ├── README.md
-├── _plantillas/
+├── _templates/
 │   ├── spec.md          # Análisis
-│   ├── diseno.md        # Diseño
-│   ├── tareas.md        # Desarrollo
-│   ├── testing.md       # Testing
+│   ├── scope-design.md        # Diseño
+│   ├── task.md        # Desarrollo
+│   ├── verification.md       # Testing
 │   └── release.md       # Deploy
-└── 012-listado-materias/     # NNN = número de issue, con ceros a la izquierda
+└── 012-subject-list/     # NNN = número de issue, con ceros a la izquierda
     ├── spec.md
-    ├── diseno.md
-    ├── tareas.md
-    └── testing.md
+    ├── scope-design.md
+    ├── task.md
+    └── verification.md
 ```
 
-- La carpeta se llama `NNN-descripcion`, con el mismo número y descripción que la issue y la rama
-  (`feat/12-listado-materias` → `specs/012-listado-materias/`).
-- Las notas de cada release van en `releases/vX.Y.Z.md`, creadas a partir de `specs/_plantillas/release.md`.
+- La carpeta se llama `NNN-description`, con el mismo número y descripción que la issue y la rama
+  (`feat/12-subject-list` → `specs/012-subject-list/`).
+- Las notas de cada release van en `releases/vX.Y.Z.md`, creadas a partir de `specs/_templates/release.md`.
 - Cada artefacto empieza con un encabezado YAML (*front matter*) con `issue`, `estado` y `version`.
 
 ### Estados de un artefacto
 
 | Estado | Significado |
 |---|---|
-| `borrador` | En elaboración. La tarjeta está en la columna de trabajo de esa etapa |
-| `aprobado` | Cumple el checklist de validación. La tarjeta puede pasar a la columna de acumulación |
-| `obsoleto` | Reemplazado por otro artefacto (se indica cuál) |
+| `draft` | En elaboración. La tarjeta está en la columna de trabajo de esa etapa |
+| `approved` | Cumple el checklist de validación. La tarjeta puede pasar a la columna de acumulación |
+| `obsolete` | Reemplazado por otro artefacto (se indica cuál) |
 
 ## 4. Contratos por etapa
 
@@ -77,76 +77,76 @@ Define **qué** se construye y **cómo se sabe que está bien**. No habla de imp
 | | |
 |---|---|
 | **Entrada** | Issue priorizada (contrato 4.0) |
-| **Artefacto** | `specs/NNN-descripcion/spec.md` a partir de [`_plantillas/spec.md`](../specs/_plantillas/spec.md) |
-| **Formato** | Resumen, problema, usuarios, historias de usuario (`HU-NN`), requisitos funcionales (`RF-NN`), requisitos no funcionales (`RNF-NN`), criterios de aceptación (`CA-NN`, *Dado/Cuando/Entonces*), fuera de alcance, dependencias, preguntas abiertas |
+| **Artefacto** | `specs/NNN-description/spec.md` a partir de [`_templates/spec.md`](../specs/_templates/spec.md) |
+| **Formato** | Resumen, problema, usuarios, historias de usuario (`US-NN`), requisitos funcionales (`FR-NN`), requisitos no funcionales (`NFR-NN`), criterios de aceptación (`AC-NN`, *Dado/Cuando/Entonces*), fuera de alcance, dependencias, preguntas abiertas |
 | **Validación** | Ver checklist abajo |
 
 Checklist de validación:
 
-- [ ] Cada `RF` tiene al menos un `CA` que lo verifica.
-- [ ] Todos los `CA` usan *Dado / Cuando / Entonces* y son verificables.
+- [ ] Cada `FR` tiene al menos un `AC` que lo verifica.
+- [ ] Todos los `AC` usan *Dado / Cuando / Entonces* y son verificables.
 - [ ] No menciona tecnologías, archivos ni código (eso va en Diseño).
 - [ ] Fuera de alcance explícito.
 - [ ] Sin preguntas abiertas sin respuesta.
 - [ ] Tamaño estimado S o M (si es L, se divide en varias issues/specs).
-- [ ] `estado: aprobado` en el encabezado.
+- [ ] `status: approved` en el encabezado.
 
-### 4.2 Diseño: `diseno.md`
+### 4.2 Diseño: `scope-design.md`
 
 Define **cómo** se va a construir, respetando la spec.
 
 | | |
 |---|---|
 | **Entrada** | `spec.md` aprobada |
-| **Artefacto** | `specs/NNN-descripcion/diseno.md` a partir de [`_plantillas/diseno.md`](../specs/_plantillas/diseno.md) |
-| **Formato** | Enfoque, interfaz (boceto o wireframe), modelo de datos (estructura JSON), componentes y archivos afectados, decisiones con alternativas descartadas, riesgos, matriz de trazabilidad `RF` → componente |
+| **Artefacto** | `specs/NNN-description/scope-design.md` a partir de [`_templates/scope-design.md`](../specs/_templates/scope-design.md) |
+| **Formato** | Enfoque, interfaz (boceto o wireframe), modelo de datos (estructura JSON), componentes y archivos afectados, decisiones con alternativas descartadas, riesgos, matriz de trazabilidad `FR` → componente |
 | **Validación** | Ver checklist abajo |
 
 Checklist de validación:
 
-- [ ] Todos los `RF` y `RNF` de la spec están cubiertos en la matriz de trazabilidad.
+- [ ] Todos los `FR` y `NFR` de la spec están cubiertos en la matriz de trazabilidad.
 - [ ] Si hay UI: boceto pensado primero para celular.
 - [ ] Si hay datos: estructura y ejemplo del JSON.
 - [ ] Cada decisión importante tiene su motivo y alternativas descartadas.
 - [ ] No contradice la spec (si hace falta cambiarla, se vuelve a Análisis).
-- [ ] `estado: aprobado` en el encabezado.
+- [ ] `status: approved` en el encabezado.
 
-Si la issue tiene el label `sin-diseño`, este artefacto no se crea y la tarjeta pasa directo a Desarrollo.
+Si la issue tiene el label `no-design`, este artefacto no se crea y la tarjeta pasa directo a Desarrollo.
 
-### 4.3 Desarrollo: `tareas.md` y código
+### 4.3 Desarrollo: `task.md` y código
 
 Divide el diseño en tareas chicas y las implementa.
 
 | | |
 |---|---|
-| **Entrada** | `diseno.md` aprobado (o label `sin-diseño` con `spec.md` aprobada) |
-| **Artefacto** | `specs/NNN-descripcion/tareas.md` a partir de [`_plantillas/tareas.md`](../specs/_plantillas/tareas.md), el código y el PR |
-| **Formato** | Lista de tareas `T-NN` en orden, cada una con los `RF`/`CA` que cubre y los archivos que toca. Commits con Conventional Commits que mencionan la tarea (`feat(materias): agregar tabla de materias (T-02)`) |
+| **Entrada** | `scope-design.md` aprobado (o label `no-design` con `spec.md` aprobada) |
+| **Artefacto** | `specs/NNN-description/task.md` a partir de [`_templates/task.md`](../specs/_templates/task.md), el código y el PR |
+| **Formato** | Lista de tareas `T-NN` en orden, cada una con los `FR`/`AC` que cubre y los archivos que toca. Commits con Conventional Commits que mencionan la tarea (`feat(subjects): agregar tabla de materias (T-02)`) |
 | **Validación** | Ver checklist abajo |
 
 Checklist de validación:
 
-- [ ] `tareas.md` escrito **antes** de empezar el código.
+- [ ] `task.md` escrito **antes** de empezar el código.
 - [ ] Todas las tareas marcadas como hechas.
-- [ ] Cada `CA` de la spec está cubierto por al menos una tarea.
+- [ ] Cada `AC` de la spec está cubierto por al menos una tarea.
 - [ ] El código no agrega comportamiento que no esté en la spec.
 - [ ] PR hacia `develop` con el template completo, `Closes #N` y link a la carpeta de la spec.
 - [ ] Checks en verde.
 
-### 4.4 Testing: `testing.md`
+### 4.4 Testing: `verification.md`
 
 Verifica que lo construido cumple la spec.
 
 | | |
 |---|---|
 | **Entrada** | PR listo para revisión con el contrato 4.3 cumplido |
-| **Artefacto** | `specs/NNN-descripcion/testing.md` a partir de [`_plantillas/testing.md`](../specs/_plantillas/testing.md) |
-| **Formato** | Entorno de prueba, un caso por cada `CA` con pasos, resultado esperado, resultado obtenido y estado (✅ / ❌), pruebas en celular y navegadores, defectos encontrados, veredicto |
+| **Artefacto** | `specs/NNN-description/verification.md` a partir de [`_templates/verification.md`](../specs/_templates/verification.md) |
+| **Formato** | Entorno de prueba, un caso por cada `AC` con pasos, resultado esperado, resultado obtenido y estado (✅ / ❌), pruebas en celular y navegadores, defectos encontrados, veredicto |
 | **Validación** | Ver checklist abajo |
 
 Checklist de validación:
 
-- [ ] Hay un caso de prueba por cada `CA` de la spec.
+- [ ] Hay un caso de prueba por cada `AC` de la spec.
 - [ ] Todos los casos en ✅.
 - [ ] Probado en celular y en al menos dos navegadores.
 - [ ] Defectos encontrados resueltos o pasados a issues nuevas (si no bloquean).
@@ -160,15 +160,15 @@ Publica un conjunto de cambios en producción.
 
 | | |
 |---|---|
-| **Entrada** | Uno o más cambios en `develop` con su `testing.md` aprobado |
-| **Artefacto** | `releases/vX.Y.Z.md` a partir de [`_plantillas/release.md`](../specs/_plantillas/release.md), PR de release `develop` → `master` y GitHub Release |
+| **Entrada** | Uno o más cambios en `develop` con su `verification.md` aprobado |
+| **Artefacto** | `releases/vX.Y.Z.md` a partir de [`_templates/release.md`](../specs/_templates/release.md), PR de release `develop` → `master` y GitHub Release |
 | **Formato** | Versión, fecha, lista de specs e issues incluidas, cambios por tipo (nuevas, correcciones, otros), verificación en producción, notas para el rollback |
 | **Validación** | Ver checklist abajo |
 
 Checklist de validación:
 
-- [ ] Todas las specs incluidas tienen `testing.md` aprobado.
-- [ ] Versión calculada según [Semantic Versioning](RAMAS-Y-RELEASES.md#versionado).
+- [ ] Todas las specs incluidas tienen `verification.md` aprobado.
+- [ ] Versión calculada según [Semantic Versioning](BRANCHING.md#versionado).
 - [ ] PR de release con `Closes #N` de cada issue incluida.
 - [ ] Web verificada en producción después del deploy.
 - [ ] Tag y GitHub Release creados.
@@ -179,9 +179,9 @@ Checklist de validación:
 |---|---|---|---|
 | Backlog | Necesidad | Issue | ¿Qué se necesita? |
 | Análisis | Issue | `spec.md` | ¿Qué hay que construir y cómo se sabe que está bien? |
-| Diseño | `spec.md` | `diseno.md` | ¿Cómo se va a construir? |
-| Desarrollo | `diseno.md` | `tareas.md` + código + PR | ¿Está construido? |
-| Testing | PR | `testing.md` | ¿Cumple la spec? |
+| Diseño | `spec.md` | `scope-design.md` | ¿Cómo se va a construir? |
+| Desarrollo | `scope-design.md` | `task.md` + código + PR | ¿Está construido? |
+| Testing | PR | `verification.md` | ¿Cumple la spec? |
 | Deploy | Cambios en `develop` | `releases/vX.Y.Z.md` + release | ¿Está en producción? |
 
 ## 6. Specs livianas
@@ -190,10 +190,10 @@ Para no burocratizar cambios chicos:
 
 | Tipo de issue | Artefactos obligatorios |
 |---|---|
-| Feature | `spec.md`, `diseno.md` (o `sin-diseño`), `tareas.md`, `testing.md` |
-| Bug | `spec.md` reducida (problema, comportamiento esperado como `CA`, fuera de alcance) y `testing.md` |
-| Tarea técnica, docs o configuración | Ninguno: la issue con criterios de aceptación alcanza. Label `sin-diseño` |
-| Hotfix | `spec.md` reducida y `testing.md`, se pueden completar después del deploy en el mismo día |
+| Feature | `spec.md`, `scope-design.md` (o `no-design`), `task.md`, `verification.md` |
+| Bug | `spec.md` reducida (problema, comportamiento esperado como `AC`, fuera de alcance) y `verification.md` |
+| Tarea técnica, docs o configuración | Ninguno: la issue con criterios de aceptación alcanza. Label `no-design` |
+| Hotfix | `spec.md` reducida y `verification.md`, se pueden completar después del deploy en el mismo día |
 
 ## 7. Validación de los contratos
 
@@ -210,6 +210,6 @@ Estos contratos son una **base inicial**. Para decidir si se mantienen o se camb
 Preguntas a responder en la validación:
 
 - ¿Alguna sección de las plantillas se deja siempre vacía o con "N/A"?
-- ¿Los identificadores (`RF`, `CA`, `T`) ayudan a rastrear o solo agregan trabajo?
+- ¿Los identificadores (`FR`, `AC`, `T`) ayudan a rastrear o solo agregan trabajo?
 - ¿Los artefactos se mantienen actualizados cuando cambia el código?
 - ¿El tiempo de Análisis y Diseño es proporcional al tamaño del cambio?

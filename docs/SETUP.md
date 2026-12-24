@@ -20,7 +20,7 @@ Estos ajustes se hacen desde la web de GitHub (no se pueden versionar en archivo
 
 ## 2. Protección de ramas (Settings → Rules → Rulesets)
 
-Ver el porqué de cada regla en [RAMAS-Y-RELEASES.md](RAMAS-Y-RELEASES.md).
+Ver el porqué de cada regla en [BRANCHING.md](BRANCHING.md).
 
 ### Ruleset `master` (producción)
 
@@ -32,7 +32,7 @@ Ver el porqué de cada regla en [RAMAS-Y-RELEASES.md](RAMAS-Y-RELEASES.md).
     - Required approvals: **0** (con un solo colaborador GitHub no deja aprobar tus propios PRs; subir a 1 si se suman personas)
     - ✅ Require conversation resolution before merging
     - Allowed merge methods: **Merge** y **Squash** (merge para releases, squash para hotfix)
-  - ✅ Require status checks to pass → agregar `Validar Conventional Commits`
+  - ✅ Require status checks to pass → agregar `Validate Conventional Commits`
   - ✅ Block force pushes
   - ❌ Require linear history (los releases usan merge commit)
 
@@ -46,10 +46,12 @@ Ver el porqué de cada regla en [RAMAS-Y-RELEASES.md](RAMAS-Y-RELEASES.md).
     - Required approvals: **0**
     - ✅ Require conversation resolution before merging
     - Allowed merge methods: **Squash** y **Merge** (squash para ramas de trabajo, merge solo para back-merge)
-  - ✅ Require status checks to pass → agregar `Validar Conventional Commits`
+  - ✅ Require status checks to pass → agregar `Validate Conventional Commits`
   - ✅ Block force pushes
 
 **Bypass list** (en ambos): vacío, o agregarte como *Repository admin* para emergencias.
+
+> El check se llamaba antes `Validar Conventional Commits`. Si ya estaba configurado con ese nombre, reemplazarlo por `Validate Conventional Commits` en ambos rulesets.
 
 ## 3. GitHub Pages (Settings → Pages)
 
@@ -65,7 +67,7 @@ Ver el porqué de cada regla en [RAMAS-Y-RELEASES.md](RAMAS-Y-RELEASES.md).
 
 ## 5. GitHub Project (tablero kanban)
 
-El proceso que implementa este tablero está en [FLUJO-DE-TRABAJO.md](FLUJO-DE-TRABAJO.md).
+El proceso que implementa este tablero está en [WORKFLOW.md](WORKFLOW.md).
 
 ### 5.1 Vincular el Project al repo
 
@@ -122,7 +124,7 @@ Si la plantilla creó **Iteration** o **Estimate**, borrarlos (son de Scrum).
 | **Kanban** | Board | Column by: Status. Mostrar campos Prioridad, Tamaño, Tipo, Assignees y Labels. Filtro: `-is:archived` |
 | **Backlog** | Table | Filtro: `status:Backlog`. Group by: Prioridad. Sort by: Tamaño |
 | **Mis tareas** | Board | Filtro: `assignee:@me -status:Hecho` |
-| **Bloqueadas** | Table | Filtro: `label:bloqueado` |
+| **Bloqueadas** | Table | Filtro: `label:blocked` |
 
 ### 5.6 Workflows automáticos
 
@@ -159,4 +161,4 @@ Project → **Insights** → New chart:
 | `.github/dependabot.yml` | Actualiza GitHub Actions semanalmente con PRs hacia `develop` |
 | `.github/workflows/pr-title.yml` | Valida que el título de cada PR siga Conventional Commits |
 | `.editorconfig`, `.gitattributes` | Formato consistente (UTF-8, LF, 2 espacios) |
-| Labels | `bug`, `enhancement`, `task`, `documentation`, `dependencies`, `prioridad: alta/media/baja`, `bloqueado`, `hotfix`, `release`, `sin-diseño` |
+| Labels | `bug`, `enhancement`, `task`, `documentation`, `dependencies`, `priority: high/medium/low`, `blocked`, `hotfix`, `release`, `no-design` |

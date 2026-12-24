@@ -2,9 +2,9 @@
 issue: "#N"
 spec: spec.md
 pr: "#N"
-estado: borrador   # borrador | aprobado
+status: draft   # draft | approved
 version: 1
-contrato: v0.1
+contract: v0.1
 ---
 
 # Testing: <título>
@@ -21,9 +21,9 @@ contrato: v0.1
 
 Un caso por cada criterio de aceptación de la spec.
 
-| Caso | CA | Pasos | Resultado esperado | Resultado obtenido | Estado |
+| Caso | AC | Pasos | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|---|
-| P-01 | CA-01 | 1. ... 2. ... | ... | ... | ✅ / ❌ |
+| V-01 | AC-01 | 1. ... 2. ... | ... | ... | ✅ / ❌ |
 
 ## 3. Dispositivos y navegadores
 
@@ -47,7 +47,7 @@ Un caso por cada criterio de aceptación de la spec.
 
 ## Validación (contrato de Testing)
 
-- [ ] Hay un caso por cada `CA` de la spec
+- [ ] Hay un caso por cada `AC` de la spec
 - [ ] Todos los casos en ✅
 - [ ] Probado en celular y en al menos dos navegadores
 - [ ] Defectos resueltos o pasados a issues nuevas

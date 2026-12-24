@@ -29,7 +29,7 @@ la carrera: materias, cursadas, notas, exámenes, horarios y apuntes.
 ## 4. Features (backlog inicial)
 
 Cada feature se carga como issue en el Backlog del tablero y se prioriza ahí
-(ver [FLUJO-DE-TRABAJO.md](FLUJO-DE-TRABAJO.md)). La planificación de releases se va a definir más adelante.
+(ver [WORKFLOW.md](WORKFLOW.md)). La planificación de releases se va a definir más adelante.
 
 - [ ] **Plan de estudios**: listado de materias por año/cuatrimestre con estado (pendiente, cursando, regular, aprobada).
 - [ ] **Correlativas**: ver qué materias puedo cursar/rendir según las aprobadas.

@@ -1,9 +1,9 @@
 ---
 issue: "#N"
 spec: spec.md
-estado: borrador   # borrador | aprobado | obsoleto
+status: draft   # draft | approved | obsolete
 version: 1
-contrato: v0.1
+contract: v0.1
 ---
 
 # Diseño: <título>
@@ -46,14 +46,14 @@ contrato: v0.1
 
 | Requisito | Cubierto por |
 |---|---|
-| RF-01 | ... |
-| RNF-01 | ... |
+| FR-01 | ... |
+| NFR-01 | ... |
 
 ---
 
 ## Validación (contrato de Diseño)
 
-- [ ] Todos los `RF` y `RNF` de la spec están en la trazabilidad
+- [ ] Todos los `FR` y `NFR` de la spec están en la trazabilidad
 - [ ] Si hay UI: boceto pensado primero para celular
 - [ ] Si hay datos: estructura y ejemplo del JSON
 - [ ] Cada decisión tiene motivo y alternativas descartadas

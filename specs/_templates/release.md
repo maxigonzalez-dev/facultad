@@ -1,8 +1,8 @@
 ---
 version: vX.Y.Z
-fecha: AAAA-MM-DD
-estado: borrador   # borrador | publicado
-contrato: v0.1
+date: YYYY-MM-DD
+status: draft   # draft | published
+contract: v0.1
 ---
 
 # Release vX.Y.Z
@@ -42,7 +42,7 @@ contrato: v0.1
 
 ## Validación (contrato de Deploy)
 
-- [ ] Todas las specs incluidas tienen `testing.md` aprobado
+- [ ] Todas las specs incluidas tienen `verification.md` aprobado
 - [ ] Versión calculada según Semantic Versioning
 - [ ] PR de release con `Closes #N` de cada issue
 - [ ] Web verificada en producción

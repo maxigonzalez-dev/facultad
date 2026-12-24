@@ -1,8 +1,8 @@
 <!--
 Título del PR: usar Conventional Commits, por ejemplo
-  feat(materias): agregar listado por cuatrimestre
+  feat(subjects): agregar listado por cuatrimestre
 Rama base: develop para features, fixes y docs. master solo para releases y hotfix.
-Ver CONTRIBUTING.md y docs/RAMAS-Y-RELEASES.md
+Ver CONTRIBUTING.md y docs/BRANCHING.md
 -->
 
 ## Descripción
@@ -15,7 +15,7 @@ Closes #
 
 ## Spec
 
-<!-- Carpeta de la spec, por ejemplo specs/012-listado-materias/. "No aplica" para tareas técnicas. -->
+<!-- Carpeta de la spec, por ejemplo specs/012-subject-list/. "No aplica" para tareas técnicas. -->
 
 ## Tipo de PR
 
@@ -41,13 +41,13 @@ Closes #
 ## Artefactos SDD
 
 - [ ] `spec.md` aprobada
-- [ ] `diseno.md` aprobado (o label `sin-diseño`)
-- [ ] `tareas.md` completo
-- [ ] `testing.md` con veredicto Aprobado
+- [ ] `scope-design.md` aprobado (o label `no-design`)
+- [ ] `task.md` completo
+- [ ] `verification.md` con veredicto Aprobado
 
 ## Checklist de desarrollo
 
-- [ ] La rama sale de `develop` (o de `master` si es hotfix) y se llama `tipo/N-descripcion`
+- [ ] La rama sale de `develop` (o de `master` si es hotfix) y se llama `type/N-description`
 - [ ] Los commits siguen Conventional Commits
 - [ ] Probé los cambios localmente
 - [ ] Actualicé la documentación si hacía falta

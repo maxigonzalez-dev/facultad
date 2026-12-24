@@ -1,4 +1,4 @@
-name: Título del PR
+name: PR title
 
 on:
   pull_request:
@@ -9,22 +9,22 @@ permissions:
 
 jobs:
   conventional-commits:
-    name: Validar Conventional Commits
+    name: Validate Conventional Commits
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
             const title = context.payload.pull_request.title;
-            const tipos = ['feat', 'fix', 'docs', 'style', 'refactor', 'perf', 'test', 'build', 'ci', 'chore', 'revert'];
-            const patron = new RegExp(`^(${tipos.join('|')})(\\([a-z0-9-]+\\))?!?: [a-z].*[^.]$`);
-            if (patron.test(title)) {
-              core.info(`Título válido: "${title}"`);
+            const types = ['feat', 'fix', 'docs', 'style', 'refactor', 'perf', 'test', 'build', 'ci', 'chore', 'revert'];
+            const pattern = new RegExp(`^(${types.join('|')})(\\([a-z0-9-]+\\))?!?: [a-z].*[^.]$`);
+            if (pattern.test(title)) {
+              core.info(`Valid title: "${title}"`);
             } else {
               core.setFailed(
-                `El título "${title}" no sigue Conventional Commits.\n` +
-                `Formato: tipo(alcance opcional): descripción en minúscula y sin punto final.\n` +
-                `Tipos permitidos: ${tipos.join(', ')}.\n` +
-                `Ejemplo: feat(materias): agregar listado por cuatrimestre`
+                `The title "${title}" does not follow Conventional Commits.\n` +
+                `Format: type(optional-scope): lowercase description without a trailing period.\n` +
+                `Allowed types: ${types.join(', ')}.\n` +
+                `Example: feat(subjects): agregar listado por cuatrimestre`
               );
             }

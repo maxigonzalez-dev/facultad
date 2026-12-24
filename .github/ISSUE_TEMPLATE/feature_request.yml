@@ -4,37 +4,37 @@ title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: textarea
-    id: problema
+    id: problem
     attributes:
       label: ¿Qué necesidad o problema resuelve?
     validations:
       required: true
   - type: textarea
-    id: propuesta
+    id: proposal
     attributes:
       label: Propuesta
       description: ¿Cómo te imaginás que funcione?
     validations:
       required: true
   - type: textarea
-    id: criterios
+    id: acceptance-criteria
     attributes:
       label: Criterios de aceptación
       placeholder: |
         - [ ] ...
         - [ ] ...
   - type: textarea
-    id: fuera-de-alcance
+    id: out-of-scope
     attributes:
       label: Fuera de alcance
       description: Qué NO incluye esta issue (se completa en Análisis).
   - type: textarea
-    id: diseno
+    id: design
     attributes:
       label: Diseño
-      description: Boceto, wireframe o enfoque técnico (se completa en Diseño). Si no necesita diseño, agregar el label sin-diseño.
+      description: Boceto, wireframe o enfoque técnico (se completa en Diseño). Si no necesita diseño, agregar el label no-design.
   - type: dropdown
-    id: tamano
+    id: size
     attributes:
       label: Tamaño
       options:
@@ -43,7 +43,7 @@ body:
         - L (más de 1 día, hay que dividir)
         - Sin estimar
   - type: dropdown
-    id: prioridad
+    id: priority
     attributes:
       label: Prioridad
       options:

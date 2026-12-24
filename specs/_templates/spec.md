@@ -1,9 +1,9 @@
 ---
 issue: "#N"
-titulo: ""
-estado: borrador   # borrador | aprobado | obsoleto
+title: ""
+status: draft   # draft | approved | obsolete
 version: 1
-contrato: v0.1
+contract: v0.1
 ---
 
 # Spec: <título>
@@ -22,25 +22,25 @@ contrato: v0.1
 
 ## 4. Historias de usuario
 
-- **HU-01:** Como <usuario>, quiero <acción>, para <beneficio>.
+- **US-01:** Como <usuario>, quiero <acción>, para <beneficio>.
 
 ## 5. Requisitos funcionales
 
 | ID | Requisito | Historia |
 |---|---|---|
-| RF-01 | El sistema debe ... | HU-01 |
+| FR-01 | El sistema debe ... | US-01 |
 
 ## 6. Requisitos no funcionales
 
 | ID | Requisito |
 |---|---|
-| RNF-01 | Se tiene que poder usar en una pantalla de 360 px de ancho |
+| NFR-01 | Se tiene que poder usar en una pantalla de 360 px de ancho |
 
 ## 7. Criterios de aceptación
 
 | ID | Requisito | Dado | Cuando | Entonces |
 |---|---|---|---|---|
-| CA-01 | RF-01 | ... | ... | ... |
+| AC-01 | FR-01 | ... | ... | ... |
 
 ## 8. Fuera de alcance
 
@@ -61,8 +61,8 @@ contrato: v0.1
 
 ## Validación (contrato de Análisis)
 
-- [ ] Cada `RF` tiene al menos un `CA` que lo verifica
-- [ ] Todos los `CA` usan Dado / Cuando / Entonces y son verificables
+- [ ] Cada `FR` tiene al menos un `AC` que lo verifica
+- [ ] Todos los `AC` usan Dado / Cuando / Entonces y son verificables
 - [ ] No menciona tecnologías, archivos ni código
 - [ ] Fuera de alcance explícito
 - [ ] Sin preguntas abiertas sin respuesta

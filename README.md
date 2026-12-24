@@ -10,10 +10,10 @@ Se publica como web estática con **GitHub Pages**.
 - **Web:** https://maxigonzalez-dev.github.io/facultad/ (cuando Pages esté activado)
 - **Plan de features y requerimientos:** [docs/PLAN.md](docs/PLAN.md)
 - **Cómo contribuir:** [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Flujo de trabajo kanban:** [docs/FLUJO-DE-TRABAJO.md](docs/FLUJO-DE-TRABAJO.md)
-- **Ramas y releases:** [docs/RAMAS-Y-RELEASES.md](docs/RAMAS-Y-RELEASES.md)
+- **Flujo de trabajo kanban:** [docs/WORKFLOW.md](docs/WORKFLOW.md)
+- **Ramas y releases:** [docs/BRANCHING.md](docs/BRANCHING.md)
 - **Desarrollo guiado por especificaciones (SDD):** [docs/SDD.md](docs/SDD.md)
-- **Configuración del repo:** [docs/CONFIGURACION.md](docs/CONFIGURACION.md)
+- **Configuración del repo:** [docs/SETUP.md](docs/SETUP.md)
 
 ## Features planificadas
 

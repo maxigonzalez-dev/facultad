@@ -8,9 +8,9 @@ Al pasar una issue a **Análisis**:
 
 ```bash
 git checkout develop && git pull
-git checkout -b feat/12-listado-materias
-mkdir specs/012-listado-materias
-cp specs/_plantillas/spec.md specs/012-listado-materias/spec.md
+git checkout -b feat/12-subject-list
+mkdir specs/012-subject-list
+cp specs/_templates/spec.md specs/012-subject-list/spec.md
 ```
 
 1. Completar `spec.md` y hacer commit: `docs(spec): especificar listado de materias`.
@@ -20,9 +20,9 @@ cp specs/_plantillas/spec.md specs/012-listado-materias/spec.md
 | Etapa | Plantilla | Commit sugerido |
 |---|---|---|
 | Análisis | `spec.md` | `docs(spec): especificar ...` |
-| Diseño | `diseno.md` | `docs(spec): diseñar ...` |
-| Desarrollo | `tareas.md` | `docs(spec): planificar tareas de ...` y luego `feat: ...` |
-| Testing | `testing.md` | `test(spec): registrar pruebas de ...` |
+| Diseño | `scope-design.md` | `docs(spec): diseñar ...` |
+| Desarrollo | `task.md` | `docs(spec): planificar tareas de ...` y luego `feat: ...` |
+| Testing | `verification.md` | `test(spec): registrar pruebas de ...` |
 | Deploy | `release.md` → `releases/vX.Y.Z.md` | `chore(release): vX.Y.Z` |
 
 ## Índice

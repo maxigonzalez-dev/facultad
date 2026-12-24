@@ -2,7 +2,7 @@
 
 Este documento define cómo se planifica y se avanza el trabajo en el proyecto. Cualquier persona que
 trabaje en el repo tiene que seguirlo. El modelo de ramas y releases está en
-[RAMAS-Y-RELEASES.md](RAMAS-Y-RELEASES.md) y los contratos de cada etapa (qué artefacto entrega y cómo
+[BRANCHING.md](BRANCHING.md) y los contratos de cada etapa (qué artefacto entrega y cómo
 se valida) en [SDD.md](SDD.md).
 
 ## 1. Principios
@@ -61,12 +61,12 @@ Se entiende el problema y se define **qué** hay que hacer. Contrato: [SDD 4.1](
 - **Entrada:** issue priorizada y con lugar en la columna (WIP 2).
 - **Trabajo:**
   - Asignarse la issue.
-  - Crear la rama desde `develop`: `tipo/N-descripcion` (por ejemplo `feat/12-listado-materias`).
-  - Escribir `specs/NNN-descripcion/spec.md` con la plantilla: requisitos, criterios de aceptación (*Dado/Cuando/Entonces*) y fuera de alcance.
+  - Crear la rama desde `develop`: `type/N-description` (por ejemplo `feat/12-subject-list`).
+  - Escribir `specs/NNN-description/spec.md` con la plantilla: requisitos, criterios de aceptación (*Dado/Cuando/Entonces*) y fuera de alcance.
   - Abrir un **PR en borrador (draft)** hacia `develop` con `Closes #N`. Ese PR acompaña la issue hasta el merge.
   - Estimar el **Tamaño** (S, M, L). Si es L, dividirla en issues más chicas y vincularlas.
-- **Salida → Listo para diseño:** `spec.md` con `estado: aprobado` y su checklist de validación completo.
-- **Atajo:** si la issue no necesita diseño (por ejemplo, una tarea de configuración o un bug sin cambio visual), se le agrega el label `sin-diseño` y pasa directo a **Listo para desarrollo**.
+- **Salida → Listo para diseño:** `spec.md` con `status: approved` y su checklist de validación completo.
+- **Atajo:** si la issue no necesita diseño (por ejemplo, una tarea de configuración o un bug sin cambio visual), se le agrega el label `no-design` y pasa directo a **Listo para desarrollo**.
 
 ### Listo para diseño
 
@@ -74,11 +74,11 @@ Acumulación. La tarjeta espera a que haya lugar en Diseño.
 
 ### Diseño
 
-Se define **cómo** se va a resolver. Contrato: [SDD 4.2](SDD.md#42-diseño-disenomd).
+Se define **cómo** se va a resolver. Contrato: [SDD 4.2](SDD.md#42-diseño-scope-designmd).
 
 - **Entrada:** `spec.md` aprobada.
-- **Trabajo:** escribir `diseno.md` en la carpeta de la spec: interfaz (boceto pensado primero para celular), modelo de datos, componentes y archivos, decisiones y trazabilidad de requisitos.
-- **Salida → Listo para desarrollo:** `diseno.md` con `estado: aprobado` y su checklist completo.
+- **Trabajo:** escribir `scope-design.md` en la carpeta de la spec: interfaz (boceto pensado primero para celular), modelo de datos, componentes y archivos, decisiones y trazabilidad de requisitos.
+- **Salida → Listo para desarrollo:** `scope-design.md` con `status: approved` y su checklist completo.
 
 ### Listo para desarrollo
 
@@ -86,14 +86,14 @@ Acumulación. Es la "cola de trabajo listo". Se toma siempre la tarjeta de mayor
 
 ### Desarrollo
 
-Se construye la solución. Contrato: [SDD 4.3](SDD.md#43-desarrollo-tareasmd-y-código).
+Se construye la solución. Contrato: [SDD 4.3](SDD.md#43-desarrollo-taskmd-y-código).
 
-- **Entrada:** `diseno.md` aprobado (o label `sin-diseño`) y lugar en la columna.
+- **Entrada:** `scope-design.md` aprobado (o label `no-design`) y lugar en la columna.
 - **Trabajo:**
-  - Escribir `tareas.md` **antes** del código: tareas `T-NN` chicas, cada una con los requisitos que cubre.
+  - Escribir `task.md` **antes** del código: tareas `T-NN` chicas, cada una con los requisitos que cubre.
   - Implementar tarea por tarea en la misma rama, con commits [Conventional Commits](../CONTRIBUTING.md#commits-conventional-commits) que mencionan la tarea.
   - Si algo cambia el comportamiento, actualizar primero la spec.
-- **Salida → Listo para testing:** todas las tareas hechas, checklist de `tareas.md` completo, PR marcado como *Ready for review* y checks en verde.
+- **Salida → Listo para testing:** todas las tareas hechas, checklist de `task.md` completo, PR marcado como *Ready for review* y checks en verde.
 
 ### Listo para testing
 
@@ -101,15 +101,15 @@ Acumulación. El PR está listo y espera que alguien lo pruebe.
 
 ### Testing
 
-Se verifica que la solución cumple la spec. Contrato: [SDD 4.4](SDD.md#44-testing-testingmd).
+Se verifica que la solución cumple la spec. Contrato: [SDD 4.4](SDD.md#44-testing-verificationmd).
 
 - **Entrada:** PR listo para revisión, checks en verde.
 - **Trabajo:**
   - Revisar el código del PR.
   - Correr la web localmente desde la rama del PR (`python3 -m http.server 8000`).
-  - Escribir `testing.md`: un caso por cada criterio de aceptación, con resultado ✅ o ❌.
+  - Escribir `verification.md`: un caso por cada criterio de aceptación, con resultado ✅ o ❌.
   - Probar en celular (o vista móvil del navegador) y en al menos dos navegadores.
-- **Salida → Listo para deploy:** `testing.md` con veredicto **Aprobado**, conversaciones del PR resueltas y **PR mergeado a `develop`** (squash).
+- **Salida → Listo para deploy:** `verification.md` con veredicto **Aprobado**, conversaciones del PR resueltas y **PR mergeado a `develop`** (squash).
 - **Si falla:** ver [Retrocesos](#6-retrocesos).
 
 ### Listo para deploy
@@ -120,8 +120,8 @@ Acumulación. El cambio ya está en `develop` y espera el próximo release a pro
 
 El cambio se publica en producción. Contrato: [SDD 4.5](SDD.md#45-deploy-releasesvxyzmd).
 
-- **Entrada:** cambio mergeado en `develop` con `testing.md` aprobado.
-- **Trabajo:** escribir `releases/vX.Y.Z.md` y abrir el **PR de release** `develop` → `master` con todas las tarjetas de *Listo para deploy* (ver [RAMAS-Y-RELEASES.md](RAMAS-Y-RELEASES.md#3-release-a-producción)).
+- **Entrada:** cambio mergeado en `develop` con `verification.md` aprobado.
+- **Trabajo:** escribir `releases/vX.Y.Z.md` y abrir el **PR de release** `develop` → `master` con todas las tarjetas de *Listo para deploy* (ver [BRANCHING.md](BRANCHING.md#3-release-a-producción)).
 - **Salida → Hecho:** PR de release mergeado, GitHub Pages publicado y verificado en `https://maxigonzalez-dev.github.io/facultad/`, tag y GitHub Release creados.
 
 ### Hecho
@@ -134,16 +134,16 @@ solas y el tablero las mueve a esta columna. Se archivan automáticamente a los 
 | Columna | Issue | Rama | PR | Artefacto SDD |
 |---|---|---|---|---|
 | Backlog | Abierta | - | - | Issue |
-| Análisis | Asignada | `tipo/N-descripcion` | Draft hacia `develop` | `spec.md` |
-| Diseño | Asignada | `tipo/N-descripcion` | Draft | `diseno.md` |
-| Desarrollo | Asignada | `tipo/N-descripcion` | Draft | `tareas.md` + código |
-| Listo para testing, Testing | Asignada | `tipo/N-descripcion` | Ready for review | `testing.md` |
+| Análisis | Asignada | `type/N-description` | Draft hacia `develop` | `spec.md` |
+| Diseño | Asignada | `type/N-description` | Draft | `scope-design.md` |
+| Desarrollo | Asignada | `type/N-description` | Draft | `task.md` + código |
+| Listo para testing, Testing | Asignada | `type/N-description` | Ready for review | `verification.md` |
 | Listo para deploy, Deploy | Abierta | mergeada en `develop` | Mergeado | `releases/vX.Y.Z.md` |
 | Hecho | **Cerrada** | en `master` | Release mergeado | - |
 
 ## 5. Bloqueos
 
-- Si una tarjeta no puede avanzar por algo externo, se le agrega el label **`bloqueado`** y un comentario explicando qué la bloquea y qué se necesita.
+- Si una tarjeta no puede avanzar por algo externo, se le agrega el label **`blocked`** y un comentario explicando qué la bloquea y qué se necesita.
 - Una tarjeta bloqueada **sigue ocupando lugar** en el límite WIP de su columna. Eso obliga a resolver el bloqueo en vez de ignorarlo.
 - Al resolverse, se quita el label y se comenta cómo se resolvió.
 
@@ -157,15 +157,15 @@ Cuando una etapa encuentra un problema, la tarjeta vuelve a la columna de **trab
 | Desarrollo | El diseño no es viable o falta definir algo | Diseño |
 | Testing | Un criterio de aceptación no se cumple | Desarrollo |
 | Testing | El criterio estaba mal definido | Análisis |
-| Deploy | Falla en producción | Ver hotfix en [RAMAS-Y-RELEASES.md](RAMAS-Y-RELEASES.md#4-hotfix) |
+| Deploy | Falla en producción | Ver hotfix en [BRANCHING.md](BRANCHING.md#4-hotfix) |
 
 ## 7. Bugs urgentes (carril rápido)
 
 Un bug que rompe la web en producción:
 
-1. Se crea la issue con el template de bug y los labels `bug`, `prioridad: alta` y `hotfix`.
+1. Se crea la issue con el template de bug y los labels `bug`, `priority: high` y `hotfix`.
 2. **Salta el límite WIP** y pasa directo a **Desarrollo** (análisis y diseño mínimos en la issue).
-3. Se resuelve con una rama `hotfix/` desde `master` (ver [RAMAS-Y-RELEASES.md](RAMAS-Y-RELEASES.md#4-hotfix)).
+3. Se resuelve con una rama `hotfix/` desde `master` (ver [BRANCHING.md](BRANCHING.md#4-hotfix)).
 4. Solo puede haber **un** hotfix en curso a la vez.
 
 ## 8. Rituales
@@ -187,4 +187,4 @@ Se revisan en la vista **Insights** del Project:
 
 ## 10. Configuración del Project
 
-Ver [CONFIGURACION.md](CONFIGURACION.md#5-github-project-tablero-kanban) para crear las columnas, los campos, las vistas y los workflows automáticos.
+Ver [SETUP.md](SETUP.md#5-github-project-tablero-kanban) para crear las columnas, los campos, las vistas y los workflows automáticos.
