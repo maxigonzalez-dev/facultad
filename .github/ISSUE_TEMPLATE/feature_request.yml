@@ -4,36 +4,46 @@ title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: textarea
-    id: problema
+    id: problem
     attributes:
       label: ¿Qué necesidad o problema resuelve?
     validations:
       required: true
   - type: textarea
-    id: propuesta
+    id: proposal
     attributes:
       label: Propuesta
       description: ¿Cómo te imaginás que funcione?
     validations:
       required: true
   - type: textarea
-    id: criterios
+    id: acceptance-criteria
     attributes:
       label: Criterios de aceptación
       placeholder: |
         - [ ] ...
         - [ ] ...
-  - type: dropdown
-    id: fase
+  - type: textarea
+    id: out-of-scope
     attributes:
-      label: Fase del plan
-      options:
-        - MVP (fase 1)
-        - Fase 2
-        - Fase 3
-        - Sin definir
+      label: Fuera de alcance
+      description: Qué NO incluye esta issue (se completa en Análisis).
+  - type: textarea
+    id: design
+    attributes:
+      label: Diseño
+      description: Boceto, wireframe o enfoque técnico (se completa en Diseño). Si no necesita diseño, agregar el label no-design.
   - type: dropdown
-    id: prioridad
+    id: size
+    attributes:
+      label: Tamaño
+      options:
+        - S (menos de 1 h)
+        - M (hasta 1 día)
+        - L (más de 1 día, hay que dividir)
+        - Sin estimar
+  - type: dropdown
+    id: priority
     attributes:
       label: Prioridad
       options:

@@ -4,14 +4,14 @@ title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: textarea
-    id: descripcion
+    id: description
     attributes:
       label: ¿Qué pasó?
       description: Describí el problema.
     validations:
       required: true
   - type: textarea
-    id: pasos
+    id: steps
     attributes:
       label: Pasos para reproducirlo
       placeholder: |
@@ -21,13 +21,13 @@ body:
     validations:
       required: true
   - type: textarea
-    id: esperado
+    id: expected
     attributes:
       label: ¿Qué esperabas que pase?
     validations:
       required: true
   - type: dropdown
-    id: dispositivo
+    id: device
     attributes:
       label: Dispositivo
       options:
@@ -35,11 +35,11 @@ body:
         - Celular
         - Tablet
   - type: input
-    id: navegador
+    id: browser
     attributes:
       label: Navegador
       placeholder: Chrome, Firefox, Safari...
   - type: textarea
-    id: capturas
+    id: screenshots
     attributes:
       label: Capturas o información extra

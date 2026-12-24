@@ -3,22 +3,28 @@
 Mi sistema personal para organizar la carrera: materias, correlativas, notas, exámenes y horarios.
 Se publica como web estática con **GitHub Pages**.
 
-> **Estado:** fase 0, configuración y planificación.
+> **Estado:** configuración y planificación.
 
 ## Links
 
 - **Web:** https://maxigonzalez-dev.github.io/facultad/ (cuando Pages esté activado)
 - **Plan de features y requerimientos:** [docs/PLAN.md](docs/PLAN.md)
 - **Cómo contribuir:** [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Configuración del repo:** [docs/CONFIGURACION.md](docs/CONFIGURACION.md)
+- **Flujo de trabajo kanban:** [docs/WORKFLOW.md](docs/WORKFLOW.md)
+- **Ramas y releases:** [docs/BRANCHING.md](docs/BRANCHING.md)
+- **Desarrollo guiado por especificaciones (SDD):** [docs/SDD.md](docs/SDD.md)
+- **Configuración del repo:** [docs/SETUP.md](docs/SETUP.md)
 
 ## Features planificadas
 
-| Fase | Features |
-|---|---|
-| MVP | Plan de estudios, correlativas, notas y promedio, progreso de la carrera |
-| 2 | Horario semanal, calendario de exámenes, exportar/importar datos |
-| 3 | Apuntes por materia, seguimiento de TPs, PWA, sincronización |
+- Plan de estudios y correlativas
+- Notas, promedio y progreso de la carrera
+- Horario semanal y calendario de exámenes
+- Exportar e importar datos
+- Apuntes por materia y seguimiento de TPs
+- PWA y sincronización entre dispositivos
+
+El detalle está en el [plan](docs/PLAN.md).
 
 ## Stack
 
@@ -38,7 +44,9 @@ python3 -m http.server 8000
 ```
 .
 ├── .github/          # Templates, CODEOWNERS, dependabot y workflows
-├── docs/             # Plan y documentación
+├── docs/             # Plan y documentación del proceso
+├── releases/         # Notas de cada release
+├── specs/            # Specs SDD y plantillas
 ├── index.html        # Página principal (GitHub Pages)
 └── README.md
 ```

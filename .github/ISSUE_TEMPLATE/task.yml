@@ -4,7 +4,7 @@ title: "[Tarea]: "
 labels: ["task"]
 body:
   - type: textarea
-    id: descripcion
+    id: description
     attributes:
       label: Descripción
     validations:
